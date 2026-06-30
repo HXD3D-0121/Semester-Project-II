@@ -1,0 +1,287 @@
+﻿\documentclass{beamer}
+\usepackage{ctex, hyperref}
+\usepackage[T1]{fontenc}
+
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{UCAS}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+
+% defs
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+
+\author[J. Luo]{Junyuan Luo}
+\title[Flowmotion: Phygital Wellbeing]{Flowmotion: A Hybrid Freemium-Phygital Business Model\\for Student Wellbeing}
+\subtitle{Semester Project Oral Exam — Business Models Innovation}
+\institute[SDC]{Sino-Danish College, UCAS}
+\date{July, 2026}
+
+\begin{document}
+
+\kaishu
+\begin{frame}
+    \titlepage
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=0.2\linewidth]{pic/CAS_Logo.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \tableofcontents[sectionstyle=show,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/shaded/hide]
+\end{frame}
+
+%=================================================
+\section{The Problem That Still Matters}
+%=================================================
+
+\begin{frame}{The Time Management Paradox}
+  \framesubtitle{An insight not fully unraveled in the report}
+  
+  \textbf{Core finding:} Students have 3-4 hours of free time daily but still struggle to exercise.
+  
+  \vspace{0.3cm}
+  \begin{center}
+  \begin{tikzpicture}[
+    box/.style={rectangle, rounded corners, draw=ucas!70, fill=ucas!5, thick, text width=3.5cm, align=center, minimum height=1.2cm},
+    arrow/.style={thick, ->, >=Stealth, draw=deepred}
+  ]
+    \node[box] (free) {\textbf{Free Time}\\3-4 hours/day};
+    \node[box, right=2.5cm of free] (struggle) {\textbf{Cannot Exercise}\\Cognitive overload};
+    \draw[arrow] (free) -- node[above, font=\small] {Paradox} (struggle);
+  \end{tikzpicture}
+  \end{center}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+      \item \textbf{The barrier is structural, not temporal} — poor time allocation under cognitive load
+      \item Existing apps (Keep, Now Meditation) address \emph{symptoms} in isolation
+      \item \textbf{Implication}: An integrated solution is not just a convenience — it is a \emph{necessity} for this demographic
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Vicious Cycle}
+  \framesubtitle{Why fragmented solutions fail}
+  
+  \begin{center}
+  \begin{tikzpicture}[
+    node distance=1.2cm,
+    pain/.style={ellipse, draw=deepred!70, fill=deepred!5, thick, text width=2.8cm, align=center, minimum height=1cm},
+    result/.style={ellipse, draw=ucas!70, fill=ucas!5, thick, text width=2.8cm, align=center, minimum height=1cm},
+    arrow/.style={thick, ->, >=Stealth, draw=gray!60}
+  ]
+    \node[pain] (stress) {Academic Stress};
+    \node[pain, below=of stress] (inactivity) {Physical Inactivity};
+    \node[pain, below=of inactivity] (sleep) {Poor Sleep/Mood};
+    \node[result, right=3cm of inactivity] (frag) {Fragmented Tools};
+    \node[result, right=3cm of sleep] (guilt) {Guilt \& Demotivation};
+    
+    \draw[arrow] (stress) -- (inactivity);
+    \draw[arrow] (inactivity) -- (sleep);
+    \draw[arrow] (sleep) -- (stress);
+    \draw[arrow] (inactivity) -- node[above, font=\tiny] {Keep\\(data only)} (frag);
+    \draw[arrow] (sleep) -- node[above, font=\tiny] {Now Med.\\(no movement)} (guilt);
+    \draw[arrow, bend left] (frag) to (guilt);
+    \draw[arrow, bend left] (guilt) to (inactivity);
+  \end{tikzpicture}
+  \end{center}
+  
+  \vspace{0.2cm}
+  \textbf{Flowmotion breaks this cycle} by integrating exercise, meditation, planning, and emotional companionship into one ecosystem.
+\end{frame}
+
+%=================================================
+\section{Business Model Innovation}
+%=================================================
+
+\begin{frame}{Hybrid Freemium-Phygital Revenue Model}
+  \framesubtitle{The core business model innovation}
+  
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{\color{ucas}Free Tier — Scale}
+    \begin{itemize}
+        \item Full app with planner, guided workouts, meditation
+        \item Digital pet (Cozymo) basic interaction
+        \item \textbf{Goal}: Capture massive TAM (~48M students)
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{\color{ucas}Subscription Tiers — Revenue}
+    \begin{itemize}
+        \item Individual, Group, Institutional plans
+        \item Advanced analytics, niche content
+    \end{itemize}
+    
+    \column{0.48\textwidth}
+    \textbf{\color{ucas}Physical Cozymo — Premium}
+    \begin{itemize}
+        \item Breathing plushie (basic + blind-box)
+        \item WTP validated: 50-100 RMB
+        \item \textbf{Emotional attachment drives purchase}
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{\color{ucas}Microtransactions — Engagement}
+    \begin{itemize}
+        \item Digital pet customization
+        \item Specialist workout content
+        \item No in-app advertising
+    \end{itemize}
+  \end{columns}
+  
+  \vspace{0.3cm}
+  \begin{block}{Key Insight}
+    Inverts traditional fitness app logic — monetizes \textbf{emotional attachment} and \textbf{community belonging}, not content paywalls.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Rejected Alternatives — Strategic Decisions}
+  \framesubtitle{What we considered but did not pursue}
+  
+  \begin{table}
+  \begin{tabular}{p{3cm} p{3.5cm} p{4cm}}
+    \toprule
+    \textbf{Alternative} & \textbf{Why Rejected} & \textbf{Litmus Test} \\
+    \midrule
+    Pure Subscription & Low WTP for generic fitness content (survey) & Adopt \emph{freemium} instead \\
+    \midrule
+    Ad-Supported & Conflicts with wellbeing positioning; erodes trust & Preserve user-centric ethos \\
+    \midrule
+    Pure Hardware & Loses digital engagement loop and data feedback & \emph{Phygital synergy} is key \\
+    \bottomrule
+  \end{tabular}
+  \end{table}
+  
+  \vspace{0.2cm}
+  \begin{itemize}
+      \item Each rejected path taught us something about our \textbf{value proposition}
+      \item The chosen hybrid model is \textbf{theoretically grounded} (Freemium + Cross-selling + Platform configurations)
+  \end{itemize}
+\end{frame}
+
+%=================================================
+\section{Validation Across Lenses}
+%=================================================
+
+\begin{frame}{Macro Validation — ISGBR Lens}
+  \framesubtitle{Innovation Systems and Government-Business Relationship}
+  
+  \begin{itemize}
+      \item \textbf{Mission-Oriented Innovation (Mazzucato, 2018):}
+      \begin{itemize}
+          \item ``Healthy China 2030'' provides a national mission direction
+          \item Flowmotion as a bottom-up contributor to a top-down policy goal
+      \end{itemize}
+      \item \textbf{Strategic Flexibility (Green Transition Parallel):}
+      \begin{itemize}
+          \item Just as green steel manages first-mover costs through flexibility, our MVP approach minimizes initial risk
+      \end{itemize}
+      \item \textbf{Institutional Push:}
+      \begin{itemize}
+          \item ~48M higher-education students signal government prioritization of youth mental health
+          \item Opens viable B2B channels (institutional subscriptions to universities)
+      \end{itemize}
+  \end{itemize}
+  \vspace{0.2cm}
+  \begin{exampleblock}{Takeaway}
+    The macro environment is favorable — policy, demographics, and institutional infrastructure all support Flowmotion's positioning.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Micro Validation — Digital Innovation \& Product Design}
+  \framesubtitle{TOE Framework and MVP Evidence}
+  
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{\color{ucas}TOE Adoption Analysis}
+    \begin{itemize}
+        \item \textbf{Technology}: Smartphone penetration, cloud infra — favorable
+        \item \textbf{Organization}: Student time poverty creates demand — favorable
+        \item \textbf{Environment}: Fragmented market, weak incumbents — favorable
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{\color{ucas}Digital Affordances}
+    \begin{itemize}
+        \item Decoupled MVP testing (digital app vs. physical toy)
+        \item Gen AI-accelerated prototyping (Streamlit + Kimi LLM)
+    \end{itemize}
+    
+    \column{0.48\textwidth}
+    \textbf{\color{ucas}MVP Validation (Focus Group, n=5)}
+    \begin{itemize}
+        \item Digital prototype: All 5 found it intuitive and useful
+        \item Physical prototype: Spontaneous ``I want to buy it!'' response
+        \item Calming effect confirmed without prompting
+        \item WTP for Cozymo: 50-100 RMB
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{\color{ucas}Double Diamond Fit}
+    \begin{itemize}
+        \item Discover $\rightarrow$ Define $\rightarrow$ Develop $\rightarrow$ Deliver
+        \item Problem-solution fit empirically validated
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+%=================================================
+\section{Reflections \& Alternatives}
+%=================================================
+
+\begin{frame}{What We Would Do Differently}
+  \framesubtitle{Alternative approaches and acknowledged limitations}
+  
+  \begin{enumerate}
+      \item \textbf{WeChat Mini-Program First}
+      \begin{itemize}
+          \item Instead of standalone Streamlit app, leverage existing social infrastructure
+          \item Reduces cognitive friction for users already on WeChat
+      \end{itemize}
+      \item \textbf{Earlier Pricing Sensitivity Testing}
+      \begin{itemize}
+          \item Focus group validated qualitative desirability but not robust price elasticity
+          \item Conjoint analysis would strengthen revenue projections
+      \end{itemize}
+      \item \textbf{B2B-First Go-to-Market}
+      \begin{itemize}
+          \item Institutional subscriptions (universities/SDC) before consumer launch
+          \item Secures stable revenue earlier; builds credibility
+      \end{itemize}
+  \end{enumerate}
+  
+  \vspace{0.3cm}
+  \begin{alertblock}{Key Limitation}
+    \textbf{Manufacturing feasibility} of Cozymo plushie remains unexplored. Without MOQ, unit cost, and supply chain data, physical revenue projections are unvalidated.
+  \end{alertblock}
+\end{frame}
+
+%=================================================
+\section{Conclusion}
+%=================================================
+
+\begin{frame}{Conclusion \& Key Takeaways}
+  \framesubtitle{What this project teaches about BMI}
+  
+  \begin{itemize}
+      \item \textbf{Problem-solution fit is validated} — the time management paradox is real and demand exists
+      \item \textbf{Hybrid Freemium-Phygital is a viable BM innovation} — lowers adoption barriers while monetizing emotional attachment
+      \item \textbf{Three environmental factors align favorably:}
+      \begin{itemize}
+          \item Policy (ISGBR): National mental health mission
+          \item Technology (Digital Innovation): Platform ecosystems + Gen AI
+          \item User demand (Product Design): Validated MVP desirability
+      \end{itemize}
+      \item \textbf{Critical next step}: Manufacturing feasibility study for Cozymo
+  \end{itemize}
+  
+  \vspace{0.5cm}
+  \begin{center}
+    \textbf{Thank you — Questions welcome.}
+  \end{center}
+\end{frame}
+
+\end{document}
